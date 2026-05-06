@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imposter Spiel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="setupPhase" class="phase active">
+        <div class="container">
+            <h1>🕵️ Imposter Spiel</h1>
+
+            <div class="form-group">
+                <label for="playerCount">Anzahl Spieler:</label>
+                <input type="number" id="playerCount" min="3" max="20" value="3">
+            </div>
+
+            <div class="form-group">
+                <label for="imposterCount">Anzahl Impostere:</label>
+                <input type="number" id="imposterCount" min="1" max="1" value="1">
+            </div>
+
+            <div id="playerNames">
+                <!-- Spielernamen werden hier eingefügt -->
+            </div>
+
+            <button onclick="startGame()" class="btn btn-primary">Spiel Starten</button>
+        </div>
+    </div>
+
+    <div id="wordDistributionPhase" class="phase">
+        <div class="container">
+            <div class="player-info">
+                <h2 id="currentPlayerName"></h2>
+                <p id="playerStatus"></p>
+            </div>
+
+            <button onclick="readyForWord()" class="btn btn-primary" id="readyBtn">
+                ✋ Bereit für mein Wort
+            </button>
+
+            <div id="wordDisplay" class="word-display hidden">
+                <div class="word-box">
+                    <p id="displayedWord"></p>
+                </div>
+                <p id="timer">10</p>
+            </div>
+
+            <button onclick="nextPlayer()" class="btn btn-secondary" id="nextBtn" style="display: none;">
+                Nächster Spieler ➜
+            </button>
+
+            <p id="progress" class="progress-text"></p>
+        </div>
+    </div>
+
+    <div id="votingPhase" class="phase">
+        <div class="container">
+            <h1>🎯 Wer ist der Imposter?</h1>
+            <p class="voting-intro">Wählt gemeinsam aus, wer der Imposter ist!</p>
+
+            <div id="playerVoting" class="player-grid">
+                <!-- Spieler werden hier angezeigt -->
+            </div>
+
+            <button onclick="submitVote()" class="btn btn-primary">Abstimmung Abschließen</button>
+            <p id="votingStatus" class="voting-status"></p>
+        </div>
+    </div>
+
+    <div id="imposterGuessPhase" class="phase">
+        <div class="container">
+            <h2>Der Imposter muss das Wort erraten!</h2>
+            <p id="imposterMessage"></p>
+
+            <div class="form-group">
+                <label for="guessInput">Dein Ratschlag:</label>
+                <input type="text" id="guessInput" placeholder="Gib das Wort ein...">
+            </div>
+
+            <button onclick="submitGuess()" class="btn btn-primary">Wort einreichen</button>
+        </div>
+    </div>
+
+    <div id="resultPhase" class="phase">
+        <div class="container">
+            <div id="resultContent" class="result-content">
+                <!-- Ergebnis wird hier angezeigt -->
+            </div>
+
+            <button onclick="location.reload()" class="btn btn-primary">Neues Spiel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
